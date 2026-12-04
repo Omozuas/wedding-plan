@@ -1,6 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+
+const noopSubscribe = () => () => {};
+
+/** Current calendar year, read on the client only (null during prerender). */
+export function useCurrentYear(): number | null {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => new Date().getFullYear(),
+    () => null,
+  );
+}
 
 /** Fades/slides children in once they enter the viewport. */
 export function Reveal({

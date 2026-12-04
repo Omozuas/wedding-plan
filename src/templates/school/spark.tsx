@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { schoolDay, type SchoolDay } from "./school-day";
-import { CountUp, Reveal, useCycle, useScrollY } from "./motion";
+import { CountUp, Reveal, useCurrentYear, useCycle, useScrollY } from "./motion";
 
 const INK = "#0d1530";
 const BLUE = "#2338ff";
@@ -27,6 +27,7 @@ export function Spark({ day = schoolDay }: { day?: SchoolDay }) {
   const [faq, setFaq] = useState<number | null>(0);
   const [sent, setSent] = useState("");
   const y = useScrollY();
+  const year = useCurrentYear();
   const quote = useCycle(day.testimonials.length, 5200);
   const hero = useCycle(3, 4800);
   const heroPhotos = [day.photos.students, day.photos.lab, day.photos.library];
@@ -421,7 +422,7 @@ export function Spark({ day = schoolDay }: { day?: SchoolDay }) {
             <p className="m-0">{day.email}</p>
           </div>
         </div>
-        <p className="m-0 mt-10 text-center text-xs opacity-45">© {new Date().getFullYear()} {day.name}. All rights reserved.</p>
+        <p className="m-0 mt-10 text-center text-xs opacity-45">© {year ?? ""} {day.name}. All rights reserved.</p>
       </footer>
     </div>
   );
