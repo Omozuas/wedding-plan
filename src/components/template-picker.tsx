@@ -123,6 +123,43 @@ export function TemplatePicker() {
             <IvoryCard />
           </section>
 
+          <section className="motion-reduce:animate-none" style={{ animation: "picker-in 0.8s ease 0.1s both" }}>
+            <h2 className="m-0 font-[family-name:var(--font-ui)] text-[0.72rem] tracking-[0.28em] text-[#9a7b45] uppercase">
+              School
+            </h2>
+            <SchoolCard
+              href="/school/crest"
+              name="Crest"
+              kind="School · Heritage & prestige"
+              note="Gates open on a gold-and-navy campus story"
+              photo="/photos/school/campus.jpg"
+              bg="#0b1f3a"
+              accent="#c9a45c"
+              fg="#f6f1e7"
+              serif
+            />
+            <SchoolCard
+              href="/school/spark"
+              name="Spark"
+              kind="School · Modern & professional"
+              note="Photo-wipe intro, interactive programmes, admissions flow"
+              photo="/photos/school/lab.jpg"
+              bg="#0d1530"
+              accent="#00c2a8"
+              fg="#ffffff"
+            />
+            <SchoolCard
+              href="/school/bloom"
+              name="Bloom"
+              kind="School · Playful nursery & primary"
+              note="Bursting blobs, bouncy type, polaroid snapshots"
+              photo="/photos/school/art.jpg"
+              bg="#fff8ee"
+              accent="#ff6b5b"
+              fg="#2b2350"
+            />
+          </section>
+
           {families.map((family) => (
             <section
               key={family.href}
@@ -246,6 +283,71 @@ function ClientCard({
         <p className="m-0 mt-2 font-[family-name:var(--font-serif)] text-lg text-[#f6efe6]/75">{note}</p>
         <div className="mt-5">
           <Actions href={href} tone="gold" />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function SchoolCard({
+  href,
+  name,
+  kind,
+  note,
+  photo,
+  bg,
+  accent,
+  fg,
+  serif = false,
+}: {
+  href: string;
+  name: string;
+  kind: string;
+  note: string;
+  photo: string;
+  bg: string;
+  accent: string;
+  fg: string;
+  serif?: boolean;
+}) {
+  return (
+    <article className="mt-3 overflow-hidden rounded-[1.4rem] shadow-[0_18px_40px_rgba(0,0,0,0.22)]" style={{ background: bg, color: fg }}>
+      <div className="relative h-56 overflow-hidden">
+        <img
+          src={photo}
+          alt={`${name} school template`}
+          className="size-full object-cover motion-safe:animate-[picker-ken_16s_ease-in-out_infinite_alternate] motion-reduce:animate-none"
+        />
+        <div className="absolute inset-0" style={{ background: `linear-gradient(transparent 30%, ${bg})` }} />
+      </div>
+      <div className="px-5 pt-1 pb-5">
+        <h3
+          className={`m-0 text-5xl leading-none ${
+            serif ? "font-[family-name:var(--font-serif)]" : "font-[family-name:var(--font-display)] font-extrabold tracking-[-0.05em]"
+          }`}
+          style={{ color: accent }}
+        >
+          {name}
+        </h3>
+        <p className="m-0 mt-3 font-[family-name:var(--font-ui)] text-[0.68rem] tracking-[0.22em] uppercase" style={{ color: accent }}>
+          {kind}
+        </p>
+        <p className="m-0 mt-2 text-lg opacity-80">{note}</p>
+        <div className="mt-5 grid grid-cols-2 gap-2">
+          <Link
+            href={href}
+            className="rounded-full border px-3 py-3 text-center font-[family-name:var(--font-ui)] text-[0.72rem] font-medium tracking-[0.08em] uppercase no-underline"
+            style={{ borderColor: accent, color: fg }}
+          >
+            View demo
+          </Link>
+          <Link
+            href={href}
+            className="rounded-full px-3 py-3 text-center font-[family-name:var(--font-ui)] text-[0.72rem] font-semibold tracking-[0.08em] uppercase no-underline"
+            style={{ background: accent, color: bg }}
+          >
+            Use template
+          </Link>
         </div>
       </div>
     </article>
